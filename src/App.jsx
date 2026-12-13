@@ -99,12 +99,12 @@ const DANGEROUS_CLASSES = new Set([
 
 // Dangerous class labels
 const DANGER_LABEL = {
-  'knife': '🔪 KNIFE — WEAPON',
-  'scissors': '✂ SCISSORS — SHARP',
-  'baseball bat': '🪺 BAT — BLUNT WEAPON',
-  'tennis racket': '🎾 RACKET — BLUNT',
-  'fork': '🍴 FORK — SHARP',
-  'spoon': '🥄 SPOON — OBJECT',
+  'knife': 'KNIFE — WEAPON',
+  'scissors': 'SCISSORS — SHARP OBJECT',
+  'baseball bat': 'BAT — BLUNT WEAPON',
+  'tennis racket': 'RACKET — BLUNT OBJECT',
+  'fork': 'FORK — SHARP OBJECT',
+  'spoon': 'SPOON — OBJECT',
 };
 
 // Valuable item friendly names
@@ -151,8 +151,8 @@ function drawObjectBox(ctx, bbox, label, state, ageMs) {
 
   // Label bar
   const tag = isAbandoned
-    ? `🚨 ABANDONED ${label.toUpperCase()} ${ageSec}s`
-    : `⌛ ${label.toUpperCase()} ${ageSec}s`;
+    ? `ABANDONED ${label.toUpperCase()} ${ageSec}s`
+    : `${label.toUpperCase()} ${ageSec}s`;
   const tw = ctx.measureText(tag).width + 12;
   ctx.fillStyle = color;
   ctx.fillRect(x, y - 20, tw, 20);
@@ -242,7 +242,7 @@ function drawPose(ctx, pose, isAlert) {
     ctx.strokeStyle = color; ctx.lineWidth = isAlert ? 3 : 1.5;
     ctx.strokeRect(x1, y1, x2 - x1, y2 - y1);
     ctx.fillStyle = color;
-    const lbl = isAlert ? '⚠ AGGRESSIVE' : 'PERSON';
+    const lbl = isAlert ? 'ALERT: AGGRESSIVE' : 'PERSON';
     ctx.fillRect(x1, y1 - 18, ctx.measureText(lbl).width + 10, 18);
     ctx.fillStyle = '#fff'; ctx.font = 'bold 10px monospace'; ctx.fillText(lbl, x1 + 5, y1 - 4);
   }
@@ -296,7 +296,7 @@ function WebcamFeed({ active, cameraId, status, onIncidentDetected, onSituationC
                 ctx.fillStyle = isAlert ? '#ff453a' : '#30d158';
                 ctx.fillRect(10, canvas.height - 32, barW - 4, 22);
                 ctx.fillStyle = '#fff'; ctx.font = 'bold 11px monospace';
-                ctx.fillText(`FIGHT SCORE: ${score}%  ${isAlert ? '⚠ ALERT' : '● CLEAR'}  (${poses.length} person${poses.length !== 1 ? 's' : ''})`, 14, canvas.height - 16);
+                ctx.fillText(`FIGHT SCORE: ${score}%  ${isAlert ? 'ALERT' : 'CLEAR'}  (${poses.length} person${poses.length !== 1 ? 's' : ''})`, 14, canvas.height - 16);
 
                 // ── Fight trigger ────────────────────────────────────
                 if (isAlert && onIncidentDetected && now - fightCooldownRef.current > 15000) {
@@ -340,7 +340,7 @@ function WebcamFeed({ active, cameraId, status, onIncidentDetected, onSituationC
 
                     // \u2500\u2500 DANGEROUS OBJECT PATH \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
                     if (isDangerous && obj.score >= 0.15) {
-                      const dangerLabel = DANGER_LABEL[obj.class] || `\u26a0 ${obj.class.toUpperCase()}`;
+                      const dangerLabel = DANGER_LABEL[obj.class] || obj.class.toUpperCase();
                       const [bx, by, bw, bh] = obj.bbox;
 
                       // Pulsing red box
@@ -363,7 +363,7 @@ function WebcamFeed({ active, cameraId, status, onIncidentDetected, onSituationC
                       const dkey = `danger_${obj.class}`;
                       if (!dangerCooldowns[dkey] || now - dangerCooldowns[dkey] > 20000) {
                         dangerCooldowns[dkey] = now;
-                        console.log('[COCO-SSD] \ud83d\udea8 DANGEROUS OBJECT:', obj.class, Math.round(obj.score * 100) + '%');
+                        console.log('[COCO-SSD] DANGEROUS OBJECT:', obj.class, Math.round(obj.score * 100) + '%');
                         if (onIncidentDetected) {
                           onIncidentDetected({
                             incidentDetected: true,
@@ -418,7 +418,7 @@ function WebcamFeed({ active, cameraId, status, onIncidentDetected, onSituationC
             } else {
               ctx.fillStyle = 'rgba(30,30,50,0.8)'; ctx.fillRect(0, 0, canvas.width, 28);
               ctx.fillStyle = '#ff9f0a'; ctx.font = '11px monospace';
-              ctx.fillText('⚙ Loading MoveNet AI model (first load ~5s)…', 8, 18);
+              ctx.fillText('Loading MoveNet AI model (first load ~5s)...', 8, 18);
             }
 
             rafRef.current = requestAnimationFrame(drawLoop);
@@ -497,13 +497,13 @@ function IpCameraFeed({ active, cameraId, streamUrl, status, onIncidentDetected,
           ctx.fillStyle = isAlert ? '#ff453a' : '#30d158';
           ctx.fillRect(10, canvas.height - 32, barW - 4, 22);
           ctx.fillStyle = '#fff'; ctx.font = 'bold 11px monospace';
-          ctx.fillText(`FIGHT SCORE: ${score}%  ${isAlert ? '⚠ ALERT' : '● CLEAR'}  (${poses.length} person${poses.length !== 1 ? 's' : ''})`, 14, canvas.height - 16);
+          ctx.fillText(`FIGHT SCORE: ${score}%  ${isAlert ? 'ALERT' : 'CLEAR'}  (${poses.length} person${poses.length !== 1 ? 's' : ''})`, 14, canvas.height - 16);
 
           // IP CAMERA badge
           ctx.fillStyle = 'rgba(10,132,255,0.85)';
-          ctx.fillRect(6, 6, 68, 16);
+          ctx.fillRect(6, 6, 56, 16);
           ctx.fillStyle = '#fff'; ctx.font = 'bold 9px monospace';
-          ctx.fillText('📡 IP CAM', 10, 17);
+          ctx.fillText('IP CAM', 10, 17);
 
           // Fight trigger
           if (isAlert && onIncidentDetected && now - fightCooldownRef.current > 15000) {
@@ -545,7 +545,7 @@ function IpCameraFeed({ active, cameraId, streamUrl, status, onIncidentDetected,
             if (!isDangerous && !isValuable) return;
 
             if (isDangerous && obj.score >= 0.15) {
-              const dangerLabel = DANGER_LABEL[obj.class] || `⚠ ${obj.class.toUpperCase()}`;
+              const dangerLabel = DANGER_LABEL[obj.class] || obj.class.toUpperCase();
               const [bx, by, bw, bh] = obj.bbox;
               const pulse = Math.floor(Date.now() / 250) % 2 === 0;
               ctx.strokeStyle = pulse ? '#ff0000' : '#ff6b6b'; ctx.lineWidth = 4;
@@ -617,15 +617,20 @@ function CameraTile({ camera, status, incident, onClick, onExpand, isExpanded, o
   const isWebcam = camera.cameraType === 'Webcam' || camera.streamUrl === 'webcam';
   return (
     <div className={`camera-tile ${cls} ${isExpanded ? 'expanded' : ''}`} onClick={onClick}>
-      <div className="camera-feed" style={isExpanded ? { height: '600px' } : undefined}>
+      <div className="camera-feed">
         {isExpanded && (
           <button className="collapse-btn" onClick={(e) => { e.stopPropagation(); onExpand(null); }}>
-            ✕ CLOSE FULLSCREEN
+            CLOSE FULLSCREEN
           </button>
         )}
         {!isExpanded && (
-          <button className="expand-btn" onClick={(e) => { e.stopPropagation(); onExpand(camera.id); }}>
-            ⛶
+          <button className="expand-btn" title="Expand feed" aria-label="Expand feed" onClick={(e) => { e.stopPropagation(); onExpand(camera.id); }}>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <polyline points="15 3 21 3 21 9" />
+              <polyline points="9 21 3 21 3 15" />
+              <line x1="21" y1="3" x2="14" y2="10" />
+              <line x1="3" y1="21" x2="10" y2="14" />
+            </svg>
           </button>
         )}
         {isWebcam ? (
@@ -650,7 +655,10 @@ function CameraTile({ camera, status, incident, onClick, onExpand, isExpanded, o
           <div style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', display: 'flex', flexDirection: 'column' }}>
             <div className="camera-noise" />
             <div className="camera-feed-placeholder">
-              <span className="cam-placeholder-icon">📷</span>
+              <svg className="cam-placeholder-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M23 7l-7 5 7 5V7z" />
+                <rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
+              </svg>
               <span className="cam-placeholder-id">{camera.id}</span>
             </div>
           </div>
@@ -673,6 +681,7 @@ function CityMap({ cameras, services, highlightCam }) {
   const mapRef = useRef(null);
   const mapInstanceRef = useRef(null);
   const markersRef = useRef([]);
+  const [mapOpen, setMapOpen] = useState(true);
 
   useEffect(() => {
     if (!mapRef.current) return;
@@ -770,14 +779,21 @@ function CityMap({ cameras, services, highlightCam }) {
 
   return (
     <div className="map-container">
-      <div className="map-title">🗺 City Surveillance Map — Pune Metro Region (Google Maps)</div>
-      <div ref={mapRef} style={{ width: '100%', height: '280px', borderRadius: '8px' }} />
-      <div className="map-legend">
-        <div className="legend-item"><div className="legend-dot" style={{ background: '#ff2d55' }} />Camera</div>
-        <div className="legend-item"><div className="legend-dot" style={{ background: '#0a84ff' }} />Police 🚔</div>
-        <div className="legend-item"><div className="legend-dot" style={{ background: '#ff9f0a' }} />Fire 🚒</div>
-        <div className="legend-item"><div className="legend-dot" style={{ background: '#30d158' }} />Hospital 🚑</div>
-        <div className="legend-item"><div className="legend-dot" style={{ background: '#bf5af2' }} />Active Alert</div>
+      <div className="map-header">
+        <div className="map-title">City Surveillance Map — Pune Metro Region</div>
+        <button type="button" className="collapse-toggle-btn" onClick={() => setMapOpen(o => !o)} aria-expanded={mapOpen}>
+          {mapOpen ? 'Collapse' : 'Expand'}
+        </button>
+      </div>
+      <div className={`map-collapsible ${mapOpen ? 'open' : 'collapsed'}`}>
+        <div ref={mapRef} className="map-canvas" />
+        <div className="map-legend">
+          <div className="legend-item"><div className="legend-dot" style={{ background: '#ff2d55' }} />Camera</div>
+          <div className="legend-item"><div className="legend-dot" style={{ background: '#0a84ff' }} />Police</div>
+          <div className="legend-item"><div className="legend-dot" style={{ background: '#ff9f0a' }} />Fire</div>
+          <div className="legend-item"><div className="legend-dot" style={{ background: '#30d158' }} />Hospital</div>
+          <div className="legend-item"><div className="legend-dot" style={{ background: '#bf5af2' }} />Active Alert</div>
+        </div>
       </div>
     </div>
   );
@@ -785,11 +801,11 @@ function CityMap({ cameras, services, highlightCam }) {
 
 // ─── Pipeline Steps ───────────────────────────────────────────────────────
 const PIPELINE_STEPS = [
-  { key: 'PATTERN_ANALYSIS', label: 'YML Pattern Analysis', icon: '🔍' },
-  { key: 'CLOUD_UPLOAD', label: 'Cloud Evidence Upload', icon: '☁️' },
-  { key: 'EMERGENCY_NOTIFY', label: 'Emergency Dispatch', icon: '🚨' },
-  { key: 'AI_REPORT', label: 'AI Report Generation', icon: '🤖' },
-  { key: 'HALLUCINATION_GUARD', label: 'Hallucination Guard', icon: '🛡️' },
+  { key: 'PATTERN_ANALYSIS', label: 'YML Pattern Analysis' },
+  { key: 'CLOUD_UPLOAD', label: 'Cloud Evidence Upload' },
+  { key: 'EMERGENCY_NOTIFY', label: 'Emergency Dispatch' },
+  { key: 'AI_REPORT', label: 'AI Report Generation' },
+  { key: 'HALLUCINATION_GUARD', label: 'Hallucination Guard' },
 ];
 
 // ─── Incident Modal ───────────────────────────────────────────────────────
@@ -821,7 +837,7 @@ function IncidentModal({ incident, onClose, onResolve, addLog, cameras: allCamer
     if (pipelineRunning) return;
     setPipelineRunning(true);
     setPipelineState({ PATTERN_ANALYSIS: 'running' });
-    addLog('🔍 Starting autonomous agent pipeline…', 'agent');
+    addLog('Starting autonomous agent pipeline...', 'agent');
     const resp = await fetch(`${API_BASE}/api/pipeline`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -845,16 +861,16 @@ function IncidentModal({ incident, onClose, onResolve, addLog, cameras: allCamer
           const obj = JSON.parse(line.slice(6));
           const { step, status, ...rest } = obj;
           setPipelineState(prev => ({ ...prev, [step]: status, [`${step}_data`]: rest }));
-          if (step === 'CLOUD_UPLOAD' && status === 'done') { setEvidenceData(rest); addLog(`☁️ Evidence uploaded: ${rest.chunkId}`, 'agent'); }
-          if (step === 'EMERGENCY_NOTIFY' && status === 'done') { setDispatchData(rest); addLog(`🚨 ${rest.units} unit(s) dispatched`, incident.severity === 'CRITICAL' ? 'critical' : 'suspicious'); }
-          if (step === 'AI_REPORT' && status === 'done') { setAiReport(rest.reportText || ''); addLog('🤖 AI incident report generated', 'agent'); }
+          if (step === 'CLOUD_UPLOAD' && status === 'done') { setEvidenceData(rest); addLog(`Evidence uploaded: ${rest.chunkId}`, 'agent'); }
+          if (step === 'EMERGENCY_NOTIFY' && status === 'done') { setDispatchData(rest); addLog(`${rest.units} unit(s) dispatched`, incident.severity === 'CRITICAL' ? 'critical' : 'suspicious'); }
+          if (step === 'AI_REPORT' && status === 'done') { setAiReport(rest.reportText || ''); addLog('AI incident report generated', 'agent'); }
           if (step === 'HALLUCINATION_GUARD' && status === 'done') {
             const validation = validateReport(rest.reportText || aiReport, { type: incident.type, confidence: incident.confidence });
             const merged = { warnings: [...(rest.warnings || []), ...validation.warnings], passed: rest.passed && validation.passed };
             setGuardResult(merged);
-            addLog(`🛡️ Guard — ${merged.warnings.length} warning(s)`, merged.passed ? 'clear' : 'suspicious');
+            addLog(`Guard — ${merged.warnings.length} warning(s)`, merged.passed ? 'clear' : 'suspicious');
           }
-          if (step === 'COMPLETE' && status === 'done') addLog('✅ Pipeline complete', 'clear');
+          if (step === 'COMPLETE' && status === 'done') addLog('Pipeline complete', 'clear');
         } catch { /* skip */ }
       }
     }
@@ -878,14 +894,14 @@ function IncidentModal({ incident, onClose, onResolve, addLog, cameras: allCamer
       <div className="modal">
         <div className="modal-header">
           <div className="modal-title-row">
-            <span className="modal-emoji">{incident.emoji}</span>
+            <span className={`code-badge ${incident.severity === 'CRITICAL' ? 'critical' : 'suspicious'}`}>{incident.code || 'INC'}</span>
             <div>
               <div className="modal-title">{incident.type}</div>
               <div className="modal-sub">{incident.cameraId} • {cam.name} • {formatDateTimeISO(incident.timestamp)}</div>
             </div>
             <span className={`tag ${incident.severity === 'CRITICAL' ? 'critical' : 'suspicious'}`}>{incident.severity}</span>
           </div>
-          <button className="modal-close" onClick={onClose}>✕</button>
+          <button className="modal-close" aria-label="Close modal" onClick={onClose}>×</button>
         </div>
         <div className="modal-body">
           {/* Live Feed */}
@@ -896,7 +912,10 @@ function IncidentModal({ incident, onClose, onResolve, addLog, cameras: allCamer
                 <WebcamFeed active={true} />
               ) : (
                 <div className="modal-cam-feed-inner">
-                  <span className="cam-icon">📷</span>
+                  <svg className="cam-icon" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M23 7l-7 5 7 5V7z" />
+                    <rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
+                  </svg>
                   <span className="cam-id">{cam.name} • SECTOR {cam.sector}</span>
                   <span style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', color: 'var(--text-tertiary)' }}>LIVE FEED SIMULATION</span>
                 </div>
@@ -916,7 +935,7 @@ function IncidentModal({ incident, onClose, onResolve, addLog, cameras: allCamer
               <div className="modal-section-title">AI Confidence Score</div>
               <div className="confidence-meter">
                 <div className="confidence-label">
-                  <span>{confScore < 85 ? '⚠ UNVERIFIED' : '✓ VERIFIED'}</span>
+                  <span>{confScore < 85 ? 'UNVERIFIED' : 'VERIFIED'}</span>
                   <span style={{ color: confClass === 'high' ? 'var(--clear)' : confClass === 'medium' ? 'var(--suspicious)' : 'var(--critical)' }}>{confScore}%</span>
                 </div>
                 <div className="confidence-bar-wrap">
@@ -941,7 +960,7 @@ function IncidentModal({ incident, onClose, onResolve, addLog, cameras: allCamer
                 <div key={c.id} className="cam-card">
                   <div className="cam-id">{c.id}</div>
                   <div className="cam-name">{c.name}</div>
-                  <div className="cam-dist">📍 {c.distanceM}m away • {c.zone}</div>
+                  <div className="cam-dist">{c.distanceM}m away • {c.zone}</div>
                 </div>
               ))}
             </div>
@@ -950,19 +969,19 @@ function IncidentModal({ incident, onClose, onResolve, addLog, cameras: allCamer
           {/* Emergency Services */}
           <div className="modal-section">
             <div className="modal-section-title">Emergency Services — Auto-Dispatched</div>
-            <div className={`modal-${notifyServices.length === 1 ? '2col' : '3col'}`} style={{ gridTemplateColumns: `repeat(${notifyServices.length},1fr)` }}>
+            <div className="service-grid">
               {notifyServices.map(svc => (
                 <div key={svc.id} className="service-card">
-                  <div className="svc-type">{svc.emoji} {svc.type}</div>
+                  <div className="svc-type">{svc.type}</div>
                   <div className="svc-name">{svc.unit}</div>
                   <div className="svc-meta">
-                    <span>📞 {svc.phone}</span>
-                    <span>📍 {svc.distance.toFixed(2)} km</span>
-                    <span>⏱ ETA ~{Math.ceil(svc.distance * 3 + 2)} min</span>
+                    <span>Tel: {svc.phone}</span>
+                    <span>Dist: {svc.distance.toFixed(2)} km</span>
+                    <span>ETA ~{Math.ceil(svc.distance * 3 + 2)} min</span>
                   </div>
                   {dispatchData
-                    ? <div className="svc-badge">✓ DISPATCHED</div>
-                    : <div className="svc-badge" style={{ background: 'var(--info-bg)', color: 'var(--info)', borderColor: 'rgba(10,132,255,0.3)' }}>STANDBY</div>}
+                    ? <div className="svc-badge">DISPATCHED</div>
+                    : <div className="svc-badge standby">STANDBY</div>}
                 </div>
               ))}
             </div>
@@ -973,7 +992,7 @@ function IncidentModal({ incident, onClose, onResolve, addLog, cameras: allCamer
             <div className="modal-section">
               <div className="modal-section-title">Cloud Evidence</div>
               <div className="evidence-box">
-                <div>✅ {evidenceData.fileSizeMB}MB · Chunk: {evidenceData.chunkId}</div>
+                <div>{evidenceData.fileSizeMB}MB · Chunk: {evidenceData.chunkId}</div>
                 <div className="evidence-url">{evidenceData.evidenceUrl}</div>
               </div>
             </div>
@@ -983,20 +1002,20 @@ function IncidentModal({ incident, onClose, onResolve, addLog, cameras: allCamer
           <div className="modal-section">
             <div className="modal-section-title">Autonomous Agent Pipeline</div>
             <button className="pipeline-cta" onClick={runPipeline} disabled={pipelineRunning}>
-              {pipelineRunning ? '⚙ PIPELINE RUNNING…' : '⚡ RUN AGENT PIPELINE'}
+              {pipelineRunning ? 'PIPELINE RUNNING...' : 'RUN AGENT PIPELINE'}
             </button>
             <div className="pipeline-tracker" style={{ marginTop: '12px' }}>
-              {PIPELINE_STEPS.map(step => {
+              {PIPELINE_STEPS.map((step, idx) => {
                 const st = getStepStatus(step.key);
                 const sub = getStepSub(step.key);
                 return (
                   <div key={step.key} className={`pipeline-step ${st}`}>
-                    <div className={`step-indicator ${st}`}>{st === 'pending' ? '' : st === 'running' ? '◌' : st === 'done' ? '✓' : '✗'}</div>
+                    <div className={`step-indicator ${st}`}>{st === 'pending' ? idx + 1 : st === 'running' ? '...' : st === 'done' ? 'OK' : '!'}</div>
                     <div className="step-info">
-                      <div className="step-name">{step.icon} {step.label}</div>
+                      <div className="step-name">{step.label}</div>
                       {sub && <div className="step-sub">{sub}</div>}
                     </div>
-                    <span style={{ fontFamily: 'var(--font-mono)', fontSize: '9px', letterSpacing: '1px', color: st === 'running' ? 'var(--agent)' : st === 'done' ? 'var(--clear)' : st === 'failed' ? 'var(--critical)' : 'var(--text-tertiary)' }}>
+                    <span className={`step-status ${st}`}>
                       {st.toUpperCase()}
                     </span>
                   </div>
@@ -1008,18 +1027,17 @@ function IncidentModal({ incident, onClose, onResolve, addLog, cameras: allCamer
           {/* Hallucination Guard */}
           {guardResult && (
             <div className="modal-section">
-              <div className="modal-section-title">🛡 Hallucination Guard Results</div>
+              <div className="modal-section-title">Hallucination Guard Results</div>
               <div className={`guard-panel ${guardResult.passed ? 'pass' : guardResult.warnings.some(w => w.severity === 'error' || w.code?.includes('TYPE') || w.code?.includes('MISSING')) ? 'fail' : 'warn'}`}>
                 <div className="guard-status-row">
                   {guardResult.passed
-                    ? <><span style={{ color: 'var(--clear)' }}>✓</span><span style={{ color: 'var(--clear)' }}>ALL CHECKS PASSED</span></>
-                    : <><span style={{ color: 'var(--suspicious)' }}>⚠</span><span style={{ color: 'var(--suspicious)' }}>{guardResult.warnings.length} ISSUE(S) FLAGGED</span></>}
+                    ? <span style={{ color: 'var(--clear)' }}>ALL CHECKS PASSED</span>
+                    : <span style={{ color: 'var(--suspicious)' }}>{guardResult.warnings.length} ISSUE(S) FLAGGED</span>}
                 </div>
                 {guardResult.warnings.length > 0 && (
                   <div className="guard-warnings">
                     {guardResult.warnings.map((w, i) => (
                       <div key={i} className={`guard-warning ${w.code?.includes('MATCH') || w.code?.includes('MISSING') ? 'error' : ''}`}>
-                        <span>{w.code?.includes('MATCH') || w.code?.includes('MISSING') ? '✗' : '⚠'}</span>
                         <span>[{w.code}] {w.msg}</span>
                       </div>
                     ))}
@@ -1031,14 +1049,14 @@ function IncidentModal({ incident, onClose, onResolve, addLog, cameras: allCamer
 
           {/* AI Report */}
           <div className="modal-section">
-            <div className="modal-section-title">🤖 AI Incident Report (Claude)</div>
+            <div className="modal-section-title">AI Incident Report (Claude)</div>
             {aiReport
               ? <div className="ai-report">{aiReport}</div>
               : <div className="ai-report-placeholder">Run the Agent Pipeline to generate the AI incident report.</div>}
           </div>
 
-          <div style={{ display: 'flex', gap: '10px', justifyContent: 'flex-end' }}>
-            <button className="btn btn-resolve" onClick={() => { onResolve(incident.id); onClose(); }}>✓ MARK RESOLVED</button>
+          <div className="modal-footer-actions">
+            <button className="btn btn-resolve" onClick={() => { onResolve(incident.id); onClose(); }}>MARK RESOLVED</button>
             <button className="btn btn-ghost" onClick={onClose}>CLOSE</button>
           </div>
         </div>
@@ -1165,15 +1183,15 @@ function MapLocationPicker({ onLocationPick, initialLat, initialLon }) {
   };
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-      <div style={{ display: 'flex', gap: '8px' }}>
-        <input ref={searchRef} className="form-input" placeholder="🔍 Search address or location…" style={{ fontSize: '12px', flex: 1 }} />
-        <button type="button" className="btn btn-ghost" onClick={handleCurrentLocation} style={{ fontSize: '12px', padding: '0 12px', whiteSpace: 'nowrap' }} title="Use Current GPS Location">
-          📍 Current
+    <div className="map-picker-wrap">
+      <div className="map-picker-controls">
+        <input ref={searchRef} className="form-input" placeholder="Search address or location..." style={{ flex: 1 }} />
+        <button type="button" className="btn btn-ghost" onClick={handleCurrentLocation} title="Use Current GPS Location">
+          Use GPS
         </button>
       </div>
-      <div ref={mapRef} style={{ width: '100%', height: '220px', borderRadius: '8px', border: '1px solid var(--border)' }} />
-      <div style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', color: 'var(--text-tertiary)' }}>
+      <div ref={mapRef} className="map-picker-canvas" />
+      <div className="map-picker-hint">
         Search or click on the map to set camera location. You can also drag the pin to fine-tune.
       </div>
     </div>
@@ -1198,13 +1216,13 @@ function CameraManagement({ cameras, onAdd, onEdit, onDelete, addLog }) {
     if (isNaN(latN) || isNaN(lonN)) { setFormErr('Please pick a location on the map.'); return; }
     if (!editId && cameras.find(c => c.id === form.id.trim())) { setFormErr('Camera ID already exists.'); return; }
     const cam = { ...form, id: form.id.trim().toUpperCase(), lat: latN, lon: lonN };
-    if (editId) { onEdit(cam); addLog(`✏️ Camera ${cam.id} updated`, 'agent'); }
-    else { onAdd(cam); addLog(`📷 Camera ${cam.id} added — ${cam.name}`, 'agent'); }
+    if (editId) { onEdit(cam); addLog(`Camera ${cam.id} updated`, 'agent'); }
+    else { onAdd(cam); addLog(`Camera ${cam.id} added — ${cam.name}`, 'agent'); }
     setShowForm(false);
   };
 
   const handleDelete = cam => {
-    if (window.confirm(`Delete ${cam.id} — ${cam.name}?`)) { onDelete(cam.id); addLog(`🗑️ Camera ${cam.id} removed`, 'agent'); }
+    if (window.confirm(`Delete ${cam.id} — ${cam.name}?`)) { onDelete(cam.id); addLog(`Camera ${cam.id} removed`, 'agent'); }
   };
 
   const handleLocationPick = (lat, lng) => {
@@ -1218,12 +1236,12 @@ function CameraManagement({ cameras, onAdd, onEdit, onDelete, addLog }) {
     <div>
       <div className="monitor-top">
         <div>
-          <div className="monitor-heading">📷 Camera Management</div>
-          <div className="monitor-sub" style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', color: 'var(--text-tertiary)' }}>
+          <div className="monitor-heading">Camera Management</div>
+          <div className="monitor-sub">
             {cameras.length} cameras registered • {cameras.filter(c => c.status === 'online').length} online
           </div>
         </div>
-        <button className="btn btn-resolve" onClick={openAdd} style={{ alignSelf: 'center' }}>+ Add Camera</button>
+        <button className="btn btn-resolve" onClick={openAdd}>+ Add Camera</button>
       </div>
 
       {/* Add/Edit Form Modal */}
@@ -1231,14 +1249,14 @@ function CameraManagement({ cameras, onAdd, onEdit, onDelete, addLog }) {
         <div className="modal-overlay" onClick={e => e.target.classList.contains('modal-overlay') && setShowForm(false)}>
           <div className="modal" style={{ maxWidth: '640px' }}>
             <div className="modal-header">
-              <div className="modal-title">{editId ? `✏️ Edit ${editId}` : '📷 Add New Camera'}</div>
-              <button className="modal-close" onClick={() => setShowForm(false)}>✕</button>
+              <div className="modal-title">{editId ? `Edit ${editId}` : 'Add New Camera'}</div>
+              <button className="modal-close" aria-label="Close modal" onClick={() => setShowForm(false)}>×</button>
             </div>
             <div className="modal-body">
 
               {/* Map location picker */}
               <div className="modal-section">
-                <div className="modal-section-title">📍 Pick Camera Location on Map</div>
+                <div className="modal-section-title">Pick Camera Location on Map</div>
                 <MapLocationPicker
                   onLocationPick={handleLocationPick}
                   initialLat={parseFloat(form.lat) || null}
@@ -1246,7 +1264,7 @@ function CameraManagement({ cameras, onAdd, onEdit, onDelete, addLog }) {
                 />
                 {form.lat && form.lon && (
                   <div style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--agent)', marginTop: '6px' }}>
-                    📌 Selected: {parseFloat(form.lat).toFixed(5)}°N, {parseFloat(form.lon).toFixed(5)}°E
+                    Selected: {parseFloat(form.lat).toFixed(5)}°N, {parseFloat(form.lon).toFixed(5)}°E
                   </div>
                 )}
               </div>
@@ -1254,7 +1272,7 @@ function CameraManagement({ cameras, onAdd, onEdit, onDelete, addLog }) {
               {/* Camera Details */}
               <div className="modal-section" style={{ marginTop: '4px' }}>
                 <div className="modal-section-title">Camera Details</div>
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
+                <div className="form-grid-2">
                   <div className="form-field">
                     <label className="form-label">Camera ID *</label>
                     <input className="form-input" placeholder="CAM-007" value={form.id}
@@ -1281,7 +1299,7 @@ function CameraManagement({ cameras, onAdd, onEdit, onDelete, addLog }) {
                   <input className="form-input" placeholder="rtsp://192.168.1.50:554/stream  OR  webcam" value={form.streamUrl}
                     onChange={e => setForm(p => ({ ...p, streamUrl: e.target.value }))} />
                 </div>
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px', marginTop: '12px' }}>
+                <div className="form-grid-2" style={{ marginTop: '12px' }}>
                   <div className="form-field">
                     <label className="form-label">Camera Type</label>
                     <select className="form-input" value={form.cameraType} onChange={e => setForm(p => ({ ...p, cameraType: e.target.value }))}>
@@ -1301,9 +1319,9 @@ function CameraManagement({ cameras, onAdd, onEdit, onDelete, addLog }) {
                 </div>
               </div>
 
-              {formErr && <div style={{ color: 'var(--critical)', fontFamily: 'var(--font-mono)', fontSize: '11px', marginTop: '4px' }}>⚠ {formErr}</div>}
-              <div style={{ display: 'flex', gap: '10px', justifyContent: 'flex-end', marginTop: '16px' }}>
-                <button className="btn btn-resolve" onClick={handleSave}>💾 Save Camera</button>
+              {formErr && <div style={{ color: 'var(--critical)', fontFamily: 'var(--font-mono)', fontSize: '11px', marginTop: '4px' }}>{formErr}</div>}
+              <div className="modal-footer-actions">
+                <button className="btn btn-resolve" onClick={handleSave}>Save Camera</button>
                 <button className="btn btn-ghost" onClick={() => setShowForm(false)}>Cancel</button>
               </div>
             </div>
@@ -1313,42 +1331,43 @@ function CameraManagement({ cameras, onAdd, onEdit, onDelete, addLog }) {
 
       {/* Empty state */}
       {cameras.length === 0 && (
-        <div className="empty-state" style={{ marginTop: '40px' }}>
-          <div className="empty-icon">📷</div>
-          <div style={{ fontSize: '14px', fontWeight: 700 }}>No cameras added yet</div>
-          <div style={{ fontSize: '11px', opacity: 0.6 }}>Click "+ Add Camera" to register your first camera using the map</div>
-          <button className="btn btn-resolve" onClick={openAdd} style={{ marginTop: '12px' }}>+ Add Your First Camera</button>
+        <div className="empty-state" style={{ marginTop: '24px' }}>
+          <svg className="empty-icon" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M23 7l-7 5 7 5V7z" />
+            <rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
+          </svg>
+          <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text-primary)' }}>No cameras added yet</div>
+          <div style={{ fontSize: '11px', opacity: 0.7 }}>Click "+ Add Camera" to register your first camera using the map</div>
+          <button className="btn btn-resolve" onClick={openAdd} style={{ marginTop: '8px' }}>+ Add Your First Camera</button>
         </div>
       )}
 
       {/* Camera List */}
-      <div style={{ marginTop: '16px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
+      <div className="camera-mgmt-list">
         {cameras.map(cam => (
-          <div key={cam.id} className="incident-card" style={{ cursor: 'default', display: 'flex', alignItems: 'center', gap: '14px', padding: '14px 16px' }}>
-            <div style={{ minWidth: '60px', textAlign: 'center', background: typeColor(cam.cameraType) + '22', border: `1px solid ${typeColor(cam.cameraType)}55`, borderRadius: '6px', padding: '4px 8px', fontSize: '10px', color: typeColor(cam.cameraType), fontFamily: 'var(--font-mono)' }}>
+          <div key={cam.id} className="camera-mgmt-card">
+            <div className="camera-mgmt-type" style={{ background: typeColor(cam.cameraType) + '22', borderColor: `${typeColor(cam.cameraType)}55`, color: typeColor(cam.cameraType) }}>
               {cam.cameraType}
             </div>
-            <div style={{ flex: 1 }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--agent)', fontWeight: 700 }}>{cam.id}</span>
-                <span style={{ fontSize: '13px', color: 'var(--text-primary)' }}>{cam.name}</span>
+            <div className="camera-mgmt-info">
+              <div className="camera-mgmt-title">
+                <span className="camera-mgmt-id">{cam.id}</span>
+                <span className="camera-mgmt-name">{cam.name}</span>
               </div>
-              <div style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', color: 'var(--text-tertiary)', marginTop: '3px' }}>
-                📍 {cam.lat.toFixed(5)}°N, {cam.lon.toFixed(5)}°E • Zone: {cam.zone || '—'} • Sector: {cam.sector || '—'}
+              <div className="camera-mgmt-meta">
+                {cam.lat.toFixed(5)}°N, {cam.lon.toFixed(5)}°E • Zone: {cam.zone || '—'} • Sector: {cam.sector || '—'}
               </div>
               {cam.streamUrl && (
-                <div style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', color: 'var(--suspicious)', marginTop: '2px' }}>
-                  🔗 {cam.streamUrl}
-                </div>
+                <div className="camera-mgmt-stream">{cam.streamUrl}</div>
               )}
             </div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+            <div className="camera-mgmt-status">
               <div style={{ width: '7px', height: '7px', borderRadius: '50%', background: statusColor(cam.status) }} />
               <span style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', color: statusColor(cam.status) }}>{cam.status.toUpperCase()}</span>
             </div>
-            <div style={{ display: 'flex', gap: '8px' }}>
-              <button className="btn btn-ghost" style={{ padding: '5px 12px', fontSize: '11px' }} onClick={() => openEdit(cam)}>✏️ Edit</button>
-              <button className="btn btn-ghost" style={{ padding: '5px 12px', fontSize: '11px', color: 'var(--critical)', borderColor: 'rgba(255,45,85,0.3)' }} onClick={() => handleDelete(cam)}>🗑️</button>
+            <div className="camera-mgmt-actions">
+              <button className="btn btn-ghost btn-sm" onClick={() => openEdit(cam)}>Edit</button>
+              <button className="btn btn-danger-ghost btn-sm" onClick={() => handleDelete(cam)}>Delete</button>
             </div>
           </div>
         ))}
@@ -1360,13 +1379,16 @@ function CameraManagement({ cameras, onAdd, onEdit, onDelete, addLog }) {
 // ─── Main App ─────────────────────────────────────────────────────────────
 export default function App() {
   const [tab, setTab] = useState('MONITOR');
+  const [sidebarOpen, setSidebarOpen] = useState(() => (typeof window !== 'undefined' ? window.innerWidth > 960 : true));
+  const [scenarioOpen, setScenarioOpen] = useState(true);
+  const [activityOpen, setActivityOpen] = useState(true);
   const [cameras, setCameras] = useState(CAMERAS);
   const [incidents, setIncidents] = useState([]);
   const [logs, setLogs] = useState([
-    { id: 1, time: formatTime(new Date()), msg: '🚀 Nirakshan AI system initialized', type: 'agent' },
-    { id: 2, time: formatTime(new Date()), msg: `📡 ${CAMERAS.length} cameras online and streaming`, type: 'info' },
-    { id: 3, time: formatTime(new Date()), msg: '🛡 Hallucination guard active', type: 'agent' },
-    { id: 4, time: formatTime(new Date()), msg: '🗺 Google Maps city view loaded', type: 'info' },
+    { id: 1, time: formatTime(new Date()), msg: 'Nirakshan AI system initialized', type: 'agent' },
+    { id: 2, time: formatTime(new Date()), msg: `${CAMERAS.length} cameras online and streaming`, type: 'info' },
+    { id: 3, time: formatTime(new Date()), msg: 'Hallucination guard active', type: 'agent' },
+    { id: 4, time: formatTime(new Date()), msg: 'Google Maps city view loaded', type: 'info' },
   ]);
   const [selectedIncident, setSelectedIncident] = useState(null);
   const [cameraStatuses, setCameraStatuses] = useState(
@@ -1420,7 +1442,7 @@ export default function App() {
     const description = aiData.description || 'Live AI Vision analysis flagged an event.';
 
     const newIncident = {
-      id, scenarioId: 'SC-AI-VISION', type, emoji: '👁️',
+      id, scenarioId: 'SC-AI-VISION', type, code: 'VIS',
       severity, confidence, description,
       cameraId: cam.id, status: severity, timestamp: new Date(),
     };
@@ -1430,13 +1452,13 @@ export default function App() {
     setCameraStatuses(prev => ({ ...prev, [cam.id]: severity }));
     setHighlightCams(prev => [...new Set([...prev, cam.id])]);
 
-    addLog(`🚨 AI VISION: [${severity}] ${type} at ${cam.id} — ${cam.name}`, severity === 'CRITICAL' ? 'critical' : 'suspicious');
-    addLog(`👁️ ${description.slice(0, 80)}`, 'agent');
+    addLog(`AI VISION [${severity}] ${type} at ${cam.id} — ${cam.name}`, severity === 'CRITICAL' ? 'critical' : 'suspicious');
+    addLog(description.slice(0, 80), 'agent');
     console.log('[Vision] Incident created:', id, 'for camera', cam.id);
 
-    // 🔴 Trigger Twilio SMS + Voice Call for BOTH Suspicious & Critical
+    // Trigger Twilio SMS + Voice Call for BOTH Suspicious & Critical
     if (severity === 'CRITICAL' || severity === 'SUSPICIOUS') {
-      addLog(`📳 Dispatching Twilio SMS + Voice call for ${severity} alert…`, 'agent');
+      addLog(`Dispatching Twilio SMS + Voice call for ${severity} alert...`, 'agent');
       fetch(`${API_BASE}/api/alert/critical`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -1444,12 +1466,12 @@ export default function App() {
       })
         .then(r => r.json())
         .then(data => {
-          if (data.results?.sms) addLog(`✅ SMS sent — SID: ${data.results.sms.sid?.slice(0, 16)}…`, 'clear');
-          if (data.results?.call) addLog(`📞 Voice call initiated — SID: ${data.results.call.sid?.slice(0, 16)}…`, 'clear');
-          if (data.errors?.sms) addLog(`⚠️ SMS failed: ${data.errors.sms}`, 'suspicious');
-          if (data.errors?.call) addLog(`⚠️ Call failed: ${data.errors.call}`, 'suspicious');
+          if (data.results?.sms) addLog(`SMS sent — SID: ${data.results.sms.sid?.slice(0, 16)}...`, 'clear');
+          if (data.results?.call) addLog(`Voice call initiated — SID: ${data.results.call.sid?.slice(0, 16)}...`, 'clear');
+          if (data.errors?.sms) addLog(`SMS failed: ${data.errors.sms}`, 'suspicious');
+          if (data.errors?.call) addLog(`Call failed: ${data.errors.call}`, 'suspicious');
         })
-        .catch(err => addLog(`⚠️ Twilio alert error: ${err.message}`, 'suspicious'));
+        .catch(err => addLog(`Twilio alert error: ${err.message}`, 'suspicious'));
     }
   }, [cameras, addLog]);
   const handleSituationClear = useCallback((cameraId) => {
@@ -1464,7 +1486,7 @@ export default function App() {
     setIncidents(prev => {
       const activeInc = prev.find(i => i.cameraId === cameraId && i.status !== 'RESOLVED');
       if (activeInc) {
-        addLog(`✅ Scene calm at ${cam.id}. Auto-resolving incident ${activeInc.id}`, 'clear');
+        addLog(`Scene calm at ${cam.id}. Auto-resolving incident ${activeInc.id}`, 'clear');
         return prev.map(i => i.id === activeInc.id ? { ...i, status: 'RESOLVED' } : i);
       }
       return prev;
@@ -1476,6 +1498,13 @@ export default function App() {
   const [targetTriggerCamId, setTargetTriggerCamId] = useState('random');
 
   const triggerScenario = useCallback((scenario) => {
+    if (cameras.length === 0) {
+      addLog('Add at least one camera before triggering a scenario.', 'suspicious');
+      setTab('CAMERAS');
+      if (window.innerWidth <= 960) setSidebarOpen(false);
+      return;
+    }
+
     let cam;
     if (targetTriggerCamId === 'random') {
       cam = cameras[Math.floor(Math.random() * cameras.length)];
@@ -1485,7 +1514,7 @@ export default function App() {
 
     const id = `INC-${++incidentCounter.current}`;
     const newIncident = {
-      id, scenarioId: scenario.id, type: scenario.type, emoji: scenario.emoji,
+      id, scenarioId: scenario.id, type: scenario.type, code: scenario.code,
       severity: scenario.severity, confidence: scenario.confidence,
       description: scenario.description, cameraId: cam.id,
       status: scenario.severity, timestamp: new Date(),
@@ -1493,19 +1522,20 @@ export default function App() {
     setIncidents(prev => [newIncident, ...prev]);
     setCameraStatuses(prev => ({ ...prev, [cam.id]: scenario.severity }));
     setHighlightCams(prev => [...new Set([...prev, cam.id])]);
-    addLog(`${scenario.emoji} [${scenario.severity}] ${scenario.type} detected at ${cam.id} — ${cam.name}`, scenario.severity === 'CRITICAL' ? 'critical' : 'suspicious');
-    addLog(`📍 Location: ${cam.lat.toFixed(4)}°N, ${cam.lon.toFixed(4)}°E`, 'agent');
-    addLog('🔍 Initiating YML behavioral pattern analysis pipeline…', 'agent');
+    addLog(`[${scenario.severity}] ${scenario.type} detected at ${cam.id} — ${cam.name}`, scenario.severity === 'CRITICAL' ? 'critical' : 'suspicious');
+    addLog(`Location: ${cam.lat.toFixed(4)}°N, ${cam.lon.toFixed(4)}°E`, 'agent');
+    addLog('Initiating YML behavioral pattern analysis pipeline...', 'agent');
     const steps = [
-      '  ↳ Step 1/5: Frame extraction — 45 fps buffer captured',
-      '  ↳ Step 2/5: Object detection — persons tracked: 2-4',
-      '  ↳ Step 3/5: Pose estimation — anomalous posture detected [INFERRED]',
-      '  ↳ Step 4/5: Trajectory analysis — erratic movement pattern',
-      `  ↳ Step 5/5: Confidence scored at ${scenario.confidence}% — threshold met`,
+      'Step 1/5: Frame extraction — 45 fps buffer captured',
+      'Step 2/5: Object detection — persons tracked: 2-4',
+      'Step 3/5: Pose estimation — anomalous posture detected [INFERRED]',
+      'Step 4/5: Trajectory analysis — erratic movement pattern',
+      `Step 5/5: Confidence scored at ${scenario.confidence}% — threshold met`,
     ];
     steps.forEach((s, i) => setTimeout(() => addLog(s, 'agent'), 400 * (i + 1)));
-    setTimeout(() => addLog(`✅ Pattern analysis complete for ${id}`, 'clear'), 400 * 6);
+    setTimeout(() => addLog(`Pattern analysis complete for ${id}`, 'clear'), 400 * 6);
     if (tab !== 'MONITOR') setTab('MONITOR');
+    if (window.innerWidth <= 960) setSidebarOpen(false);
   }, [cameras, tab, addLog, targetTriggerCamId]);
 
   const resolveIncident = useCallback(id => {
@@ -1514,7 +1544,7 @@ export default function App() {
     if (inc) {
       setCameraStatuses(prev => ({ ...prev, [inc.cameraId]: 'CLEAR' }));
       setHighlightCams(prev => prev.filter(c => c !== inc.cameraId));
-      addLog(`✅ Incident ${id} resolved and cleared`, 'clear');
+      addLog(`Incident ${id} resolved and cleared`, 'clear');
     }
   }, [incidents, addLog]);
 
@@ -1526,20 +1556,43 @@ export default function App() {
   };
 
   const TABS = [
-    { key: 'MONITOR', label: '📺 Monitor Room' },
-    { key: 'CAMERAS', label: '📷 Cameras' },
-    { key: 'INCIDENTS', label: '🚨 Incidents' },
-    { key: 'AGENT_LOG', label: '🤖 Agent Log' },
+    { key: 'MONITOR', label: 'Monitor Room' },
+    { key: 'CAMERAS', label: 'Cameras' },
+    { key: 'INCIDENTS', label: 'Incidents' },
+    { key: 'AGENT_LOG', label: 'Agent Log' },
   ];
 
   return (
     <div className="app">
       <header className="header">
         <div className="header-brand">
-          <div className="header-logo">🎯</div>
+          <button
+            type="button"
+            className="sidebar-toggle-btn"
+            onClick={() => setSidebarOpen(o => !o)}
+            aria-label={sidebarOpen ? 'Collapse controls panel' : 'Expand controls panel'}
+            aria-expanded={sidebarOpen}
+            title={sidebarOpen ? 'Hide Controls' : 'Show Controls'}
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+          <div className="header-logo" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+              <circle cx="12" cy="12" r="9" />
+              <circle cx="12" cy="12" r="3" />
+              <line x1="12" y1="2" x2="12" y2="5" />
+              <line x1="12" y1="19" x2="12" y2="22" />
+              <line x1="2" y1="12" x2="5" y2="12" />
+              <line x1="19" y1="12" x2="22" y2="12" />
+            </svg>
+          </div>
           <div>
             <div className="header-title">NIRAKSHAN<span> AI</span></div>
-            <div className="header-subtitle">निरक्षण • Autonomous Surveillance Intelligence</div>
+            <div className="header-subtitle">Autonomous Surveillance Intelligence</div>
           </div>
         </div>
         <div className="header-stats">
@@ -1555,52 +1608,92 @@ export default function App() {
       </header>
 
       <div className="tab-bar">
-        {TABS.map(t => (
-          <button key={t.key} className={`tab ${tab === t.key ? 'active' : ''}`} onClick={() => setTab(t.key)}>
-            {t.label}
-          </button>
-        ))}
+        <div className="tab-list">
+          {TABS.map(t => (
+            <button key={t.key} className={`tab ${tab === t.key ? 'active' : ''}`} onClick={() => setTab(t.key)}>
+              {t.label}
+            </button>
+          ))}
+        </div>
+        <button
+          type="button"
+          className="tab-panel-toggle"
+          onClick={() => setSidebarOpen(o => !o)}
+          aria-expanded={sidebarOpen}
+        >
+          {sidebarOpen ? 'Hide Panel' : 'Controls & Logs'}
+        </button>
       </div>
 
       <div className="main-content">
-        <aside className="sidebar">
+        {sidebarOpen && <div className="sidebar-backdrop" onClick={() => setSidebarOpen(false)} />}
+        <aside className={`sidebar ${sidebarOpen ? 'open' : 'collapsed'}`}>
+          <div className="sidebar-mobile-header">
+            <span className="sidebar-mobile-title">Control Panel</span>
+            <button type="button" className="collapse-toggle-btn" onClick={() => setSidebarOpen(false)}>Close</button>
+          </div>
+
           <div className="sidebar-section">
-            <div className="sidebar-title">⚡ Trigger Scenario</div>
-            <div style={{ marginBottom: '16px' }}>
-              <label style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', color: 'var(--text-tertiary)', display: 'block', marginBottom: '6px' }}>TARGET CAMERA</label>
-              <select
-                className="form-input"
-                value={targetTriggerCamId}
-                onChange={e => setTargetTriggerCamId(e.target.value)}
-                style={{ padding: '6px 10px', fontSize: '11px', background: 'var(--bg-2)' }}
-              >
-                <option value="random">Random Selection</option>
-                {cameras.map(c => (
-                  <option key={c.id} value={c.id}>{c.id} — {c.name} {c.cameraType === 'Webcam' ? '(Webcam)' : ''}</option>
-                ))}
-              </select>
-            </div>
-            {SCENARIOS.map(sc => (
-              <button key={sc.id} className="scenario-btn" onClick={() => triggerScenario(sc)}>
-                <span className="sc-emoji">{sc.emoji}</span>
-                <div className="sc-info">
-                  <div className="sc-name">{sc.type}</div>
-                  <div className={`sc-sev ${sc.colorClass}`}>{sc.severity}</div>
+            <button
+              type="button"
+              className="sidebar-accordion-btn"
+              onClick={() => setScenarioOpen(o => !o)}
+              aria-expanded={scenarioOpen}
+            >
+              <span className="sidebar-title">Trigger Scenario</span>
+              <span className={`chevron ${scenarioOpen ? 'open' : ''}`}>▾</span>
+            </button>
+
+            {scenarioOpen && (
+              <div className="sidebar-section-body">
+                <div style={{ marginBottom: '12px' }}>
+                  <label className="form-label" style={{ display: 'block', marginBottom: '6px' }}>TARGET CAMERA</label>
+                  <select
+                    className="form-input"
+                    value={targetTriggerCamId}
+                    onChange={e => setTargetTriggerCamId(e.target.value)}
+                    style={{ padding: '7px 10px', fontSize: '11px', background: 'var(--bg-2)' }}
+                  >
+                    <option value="random">Random Selection</option>
+                    {cameras.map(c => (
+                      <option key={c.id} value={c.id}>{c.id} — {c.name} {c.cameraType === 'Webcam' ? '(Webcam)' : ''}</option>
+                    ))}
+                  </select>
                 </div>
-                <span className="sc-trigger">FIRE</span>
-              </button>
-            ))}
-          </div>
-          <div className="sidebar-section" style={{ borderBottom: 'none' }}>
-            <div className="sidebar-title">📟 Agent Activity</div>
-          </div>
-          <div className="agent-log-sidebar" ref={logRef}>
-            {logs.map(log => (
-              <div key={log.id} className={`log-entry ${log.type}`}>
-                <span className="log-time">{log.time}</span>
-                <span className="log-msg">{log.msg}</span>
+                {SCENARIOS.map(sc => (
+                  <button key={sc.id} className="scenario-btn" onClick={() => triggerScenario(sc)}>
+                    <span className={`code-badge ${sc.colorClass}`}>{sc.code}</span>
+                    <div className="sc-info">
+                      <div className="sc-name">{sc.type}</div>
+                      <div className={`sc-sev ${sc.colorClass}`}>{sc.severity}</div>
+                    </div>
+                    <span className="sc-trigger">FIRE</span>
+                  </button>
+                ))}
               </div>
-            ))}
+            )}
+          </div>
+
+          <div className="sidebar-section sidebar-activity-section">
+            <button
+              type="button"
+              className="sidebar-accordion-btn"
+              onClick={() => setActivityOpen(o => !o)}
+              aria-expanded={activityOpen}
+            >
+              <span className="sidebar-title">Agent Activity ({logs.length})</span>
+              <span className={`chevron ${activityOpen ? 'open' : ''}`}>▾</span>
+            </button>
+            {activityOpen && (
+              <div className="agent-log-sidebar" ref={logRef}>
+                {logs.map(log => (
+                  <div key={log.id} className={`log-entry ${log.type}`}>
+                    <span className="log-time">{log.time}</span>
+                    <span className="log-msg">{log.msg}</span>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         </aside>
 
@@ -1610,32 +1703,44 @@ export default function App() {
             <div>
               <div className="monitor-top">
                 <div>
-                  <div className="monitor-heading">📺 CCTV Monitor Room</div>
-                  <div className="monitor-sub" style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', color: 'var(--text-tertiary)' }}>
+                  <div className="monitor-heading">CCTV Monitor Room</div>
+                  <div className="monitor-sub">
                     {cameras.length} feeds active • Real-time behavioral analysis
                   </div>
                 </div>
-                <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
-                  {stats.critical > 0 && <span className="tag critical">⚠ {stats.critical} CRITICAL</span>}
+                <div className="monitor-actions">
+                  {stats.critical > 0 && <span className="tag critical">{stats.critical} CRITICAL</span>}
                   {stats.suspicious > 0 && <span className="tag suspicious">{stats.suspicious} SUSPICIOUS</span>}
-                  <button className="btn btn-ghost" style={{ fontSize: '11px', padding: '5px 12px' }} onClick={() => setTab('CAMERAS')}>+ Add Camera</button>
+                  <button className="btn btn-ghost btn-sm" onClick={() => setTab('CAMERAS')}>+ Add Camera</button>
                 </div>
               </div>
-              <div className="camera-grid">
-                {cameras.map(cam => {
-                  if (expandedCameraId && cam.id !== expandedCameraId) return null;
-                  const status = cameraStatuses[cam.id] || 'CLEAR';
-                  const relatedInc = incidents.find(i => i.cameraId === cam.id && i.status !== 'RESOLVED');
-                  return (
-                    <CameraTile key={cam.id} camera={cam} status={status} incident={relatedInc}
-                      isExpanded={expandedCameraId === cam.id}
-                      onExpand={setExpandedCameraId}
-                      onClick={() => relatedInc ? setSelectedIncident(relatedInc) : null}
-                      onIncidentDetected={handleAIIncident}
-                      onSituationClear={handleSituationClear} />
-                  );
-                })}
-              </div>
+              {cameras.length === 0 ? (
+                <div className="empty-state">
+                  <svg className="empty-icon" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M23 7l-7 5 7 5V7z" />
+                    <rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
+                  </svg>
+                  <div>No camera feeds configured</div>
+                  <div style={{ fontSize: '11px', opacity: 0.7 }}>Add a webcam, IP camera, or demo feed to begin monitoring</div>
+                  <button className="btn btn-resolve" onClick={() => setTab('CAMERAS')}>+ Add Camera</button>
+                </div>
+              ) : (
+                <div className="camera-grid">
+                  {cameras.map(cam => {
+                    if (expandedCameraId && cam.id !== expandedCameraId) return null;
+                    const status = cameraStatuses[cam.id] || 'CLEAR';
+                    const relatedInc = incidents.find(i => i.cameraId === cam.id && i.status !== 'RESOLVED');
+                    return (
+                      <CameraTile key={cam.id} camera={cam} status={status} incident={relatedInc}
+                        isExpanded={expandedCameraId === cam.id}
+                        onExpand={setExpandedCameraId}
+                        onClick={() => relatedInc ? setSelectedIncident(relatedInc) : null}
+                        onIncidentDetected={handleAIIncident}
+                        onSituationClear={handleSituationClear} />
+                    );
+                  })}
+                </div>
+              )}
               <div style={{ marginTop: '20px' }}>
                 <CityMap cameras={cameras} services={EMERGENCY_SERVICES} highlightCam={highlightCams} />
               </div>
@@ -1652,28 +1757,31 @@ export default function App() {
             <div>
               <div className="monitor-top">
                 <div>
-                  <div className="monitor-heading">🚨 Incident Log</div>
-                  <div className="monitor-sub" style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', color: 'var(--text-tertiary)' }}>{incidents.length} total incidents</div>
+                  <div className="monitor-heading">Incident Log</div>
+                  <div className="monitor-sub">{incidents.length} total incidents</div>
                 </div>
               </div>
               {incidents.length === 0 ? (
                 <div className="empty-state">
-                  <div className="empty-icon">🔍</div>
+                  <svg className="empty-icon" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                    <circle cx="11" cy="11" r="8" />
+                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                  </svg>
                   <div>No incidents detected yet</div>
-                  <div style={{ fontSize: '10px', opacity: .6 }}>Trigger a scenario from the sidebar to begin</div>
+                  <div style={{ fontSize: '11px', opacity: 0.7 }}>Trigger a scenario from the control panel to begin</div>
                 </div>
               ) : (
                 <div className="incidents-list">
                   {incidents.map(inc => (
                     <div key={inc.id} className={`incident-card ${inc.severity === 'CRITICAL' ? 'critical' : 'suspicious'} ${inc.status === 'RESOLVED' ? 'resolved' : ''}`}
                       onClick={() => setSelectedIncident(inc)}>
-                      <span className="incident-emoji">{inc.emoji}</span>
+                      <span className={`code-badge ${inc.severity === 'CRITICAL' ? 'critical' : 'suspicious'}`}>{inc.code || 'INC'}</span>
                       <div className="incident-info">
                         <div className="incident-type">{inc.type}</div>
                         <div className="incident-meta">{inc.id} • {inc.cameraId} • {formatDateTimeISO(inc.timestamp)}</div>
                         <div className="incident-meta" style={{ marginTop: '2px' }}>{inc.description.slice(0, 80)}…</div>
                       </div>
-                      <div className="incident-sev" style={{ ...(inc.status === 'RESOLVED' ? { background: 'var(--bg-3)', color: 'var(--text-tertiary)' } : {}) }}>
+                      <div className={`incident-sev ${inc.status === 'RESOLVED' ? 'RESOLVED' : inc.severity}`}>
                         {inc.status === 'RESOLVED' ? 'RESOLVED' : inc.severity}
                       </div>
                     </div>
@@ -1688,8 +1796,8 @@ export default function App() {
             <div>
               <div className="monitor-top">
                 <div>
-                  <div className="monitor-heading">🤖 Agent Activity Log</div>
-                  <div className="monitor-sub" style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', color: 'var(--text-tertiary)' }}>{logs.length} entries</div>
+                  <div className="monitor-heading">Agent Activity Log</div>
+                  <div className="monitor-sub">{logs.length} entries</div>
                 </div>
               </div>
               <div className="agent-log-full">

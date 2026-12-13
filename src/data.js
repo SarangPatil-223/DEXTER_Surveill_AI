@@ -3,14 +3,14 @@ export const CAMERAS = [];
 
 // ─── Emergency Services ─────────────────────────────────────────────────────
 export const EMERGENCY_SERVICES = [
-    { id: 'POL-1', type: 'Police', unit: 'Shivajinagar PS Unit 1', phone: '020-25531800', emoji: '🚔', lat: 18.5300, lon: 73.8450 },
-    { id: 'POL-2', type: 'Police', unit: 'Koregaon Park PS', phone: '020-26153333', emoji: '🚔', lat: 18.5360, lon: 73.8940 },
-    { id: 'POL-3', type: 'Police', unit: 'Hinjewadi PS', phone: '020-22943401', emoji: '🚔', lat: 18.5900, lon: 73.7400 },
-    { id: 'FIRE-1', type: 'Fire', unit: 'Central Fire Station', phone: '101', emoji: '🚒', lat: 18.5195, lon: 73.8553 },
-    { id: 'FIRE-2', type: 'Fire', unit: 'Katraj Fire Post', phone: '020-24372101', emoji: '🚒', lat: 18.4600, lon: 73.8650 },
-    { id: 'HOSP-1', type: 'Hospital', unit: 'Sassoon General Hosp.', phone: '020-26128000', emoji: '🚑', lat: 18.5196, lon: 73.8553 },
-    { id: 'HOSP-2', type: 'Hospital', unit: 'Ruby Hall Clinic', phone: '020-66455000', emoji: '🚑', lat: 18.5342, lon: 73.8895 },
-    { id: 'HOSP-3', type: 'Hospital', unit: 'Deenanath Mangeshkar', phone: '020-49150700', emoji: '🚑', lat: 18.5063, lon: 73.8240 },
+    { id: 'POL-1', type: 'Police', unit: 'Shivajinagar PS Unit 1', phone: '020-25531800', code: 'POL', lat: 18.5300, lon: 73.8450 },
+    { id: 'POL-2', type: 'Police', unit: 'Koregaon Park PS', phone: '020-26153333', code: 'POL', lat: 18.5360, lon: 73.8940 },
+    { id: 'POL-3', type: 'Police', unit: 'Hinjewadi PS', phone: '020-22943401', code: 'POL', lat: 18.5900, lon: 73.7400 },
+    { id: 'FIRE-1', type: 'Fire', unit: 'Central Fire Station', phone: '101', code: 'FIR', lat: 18.5195, lon: 73.8553 },
+    { id: 'FIRE-2', type: 'Fire', unit: 'Katraj Fire Post', phone: '020-24372101', code: 'FIR', lat: 18.4600, lon: 73.8650 },
+    { id: 'HOSP-1', type: 'Hospital', unit: 'Sassoon General Hosp.', phone: '020-26128000', code: 'MED', lat: 18.5196, lon: 73.8553 },
+    { id: 'HOSP-2', type: 'Hospital', unit: 'Ruby Hall Clinic', phone: '020-66455000', code: 'MED', lat: 18.5342, lon: 73.8895 },
+    { id: 'HOSP-3', type: 'Hospital', unit: 'Deenanath Mangeshkar', phone: '020-49150700', code: 'MED', lat: 18.5063, lon: 73.8240 },
 ];
 
 // ─── Incident Scenarios ─────────────────────────────────────────────────────
@@ -18,7 +18,7 @@ export const SCENARIOS = [
     {
         id: 'SC-001',
         type: 'Physical Fight',
-        emoji: '⚔️',
+        code: 'ALT',
         severity: 'CRITICAL',
         confidence: 93,
         description: 'Two individuals engaged in violent altercation. Bystanders dispersing. Possible weapon visible.',
@@ -28,7 +28,7 @@ export const SCENARIOS = [
     {
         id: 'SC-002',
         type: 'ATM Loitering',
-        emoji: '🏧',
+        code: 'LOI',
         severity: 'SUSPICIOUS',
         confidence: 78,
         description: 'Individual loitering near ATM vestibule for >20 minutes. Erratic body language detected.',
@@ -38,7 +38,7 @@ export const SCENARIOS = [
     {
         id: 'SC-003',
         type: 'Abandoned Bag',
-        emoji: '🎒',
+        code: 'OBJ',
         severity: 'CRITICAL',
         confidence: 89,
         description: 'Unattended baggage detected in high-footfall area for >15 minutes. No owner identified.',
@@ -48,7 +48,7 @@ export const SCENARIOS = [
     {
         id: 'SC-004',
         type: 'Crowd Surge',
-        emoji: '👥',
+        code: 'CRD',
         severity: 'SUSPICIOUS',
         confidence: 82,
         description: 'Rapid crowd density increase detected. Stampede risk threshold approaching critical zone.',
@@ -58,7 +58,7 @@ export const SCENARIOS = [
     {
         id: 'SC-005',
         type: 'Vehicle Intrusion',
-        emoji: '🚗',
+        code: 'VEH',
         severity: 'CRITICAL',
         confidence: 96,
         description: 'Unauthorized vehicle has entered pedestrian-only zone at high speed. Collision risk elevated.',
